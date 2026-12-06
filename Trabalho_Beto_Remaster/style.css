@@ -1,0 +1,145 @@
+/* Regra que faz o padding e a borda ficarem DENTRO da largura da caixa */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f7f8fa;
+  color: #1d2733;
+  line-height: 1.5;
+}
+
+/* ---------- Topo da página ---------- */
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #d5dbe1;
+}
+
+.topo h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+#busca {
+  width: 350px;
+  padding: 8px 12px;
+  border: 1px solid #d5dbe1;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+/* Quando clicar no campo, mostra um contorno azul */
+#busca:focus {
+  outline: 2px solid #2a6f97;
+}
+
+#contador {
+  margin: 0;
+  color: #5b6672;
+  font-size: 0.9rem;
+}
+
+/* ---------- Conteúdo principal ---------- */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+/* ---------- Lista de usuários ---------- */
+
+.lista-usuarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 240px;
+  padding: 8px;
+  border-bottom: 1px solid #d5dbe1;
+}
+
+.usuario img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.usuario-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.usuario-info span {
+  color: #5b6672;
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+
+/* ---------- Grade de posts ---------- */
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.post {
+  width: 200px;
+  height: 200px;
+  padding: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #d5dbe1;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Quando passar o mouse, a borda fica azul */
+.post:hover {
+  border-color: #2a6f97;
+}
+
+.post h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.post .autor {
+  margin: 0;
+  color: #5b6672;
+  font-size: 0.85rem;
+}
+
+/* ---------- Botão ---------- */
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #2a6f97;
+  border-radius: 4px;
+  background-color: #2a6f97;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
