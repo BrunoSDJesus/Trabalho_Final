@@ -1,12 +1,9 @@
 const urlApi = "https://jsonplaceholder.typicode.com";
 const chaveCache = "dados-jsonplaceholder";
 
-// Listas que guardam os dados depois de carregar
 let usuarios = [];
 let posts = [];
 let comentarios = [];
-
-// ---------- Carregar os dados ----------
 
 async function carregarDados() {
   const dadosSalvos = localStorage.getItem(chaveCache);
@@ -15,7 +12,6 @@ async function carregarDados() {
     return JSON.parse(dadosSalvos);
   }
 
-  // Se não tinha nada salvo, busca na internet, um de cada vez
   const respostaUsuarios = await fetch(urlApi + "/users");
   const listaUsuarios = await respostaUsuarios.json();
 
@@ -31,13 +27,11 @@ async function carregarDados() {
     comments: listaComentarios
   };
 
-  // Salva no navegador para não precisar buscar de novo
+
   localStorage.setItem(chaveCache, JSON.stringify(dados));
 
   return dados;
 }
-
-// ---------- Funções de apoio ----------
 
 function fotoDoUsuario(id) {
   return "https://i.pravatar.cc/150?img=" + id;
@@ -63,7 +57,6 @@ function contarComentarios() {
   return total;
 }
 
-// Cria um elemento HTML (tag), com classe e texto opcionais
 function criarElemento(tag, classe, texto) {
   const elemento = document.createElement(tag);
 
@@ -84,11 +77,9 @@ function mostrarNaTela(listaUsuarios, listaPosts) {
   const caixaUsuarios = document.getElementById("lista-usuarios");
   const gridPosts = document.getElementById("grid-posts");
 
-  // Limpa o que já estava na tela
   caixaUsuarios.innerHTML = "";
   gridPosts.innerHTML = "";
 
-  // Cria um card para cada usuário
   listaUsuarios.forEach(function (usuario) {
     const card = criarElemento("div", "usuario");
     card.addEventListener("click", function () {
@@ -111,7 +102,6 @@ function mostrarNaTela(listaUsuarios, listaPosts) {
     caixaUsuarios.appendChild(card);
   });
 
-  // Cria um card para cada post
   listaPosts.forEach(function (post) {
     const card = criarElemento("article", "post");
 
@@ -121,7 +111,6 @@ function mostrarNaTela(listaUsuarios, listaPosts) {
     card.appendChild(titulo);
     card.appendChild(autor);
 
-    // Ao clicar no card, abre os detalhes do post
     card.addEventListener("click", function () {
       mostrarPost(post.id);
     });
@@ -129,7 +118,6 @@ function mostrarNaTela(listaUsuarios, listaPosts) {
     gridPosts.appendChild(card);
   });
 
-  // Atualiza o texto do topo
   const contador = document.getElementById("contador");
   contador.textContent =
     "Carregados: " + usuarios.length + " usuários, " +
@@ -137,15 +125,13 @@ function mostrarNaTela(listaUsuarios, listaPosts) {
     contarComentarios() + " comentários";
 }
 
-// ---------- Detalhes de um post ----------
-
 function mostrarPost(id) {
-  // Acha o post pelo id
+  
   const post = posts.find(function (item) {
     return item.id === id;
   });
 
-  // Pega só os comentários desse post
+  
   const comentariosDoPost = comentarios.filter(function (comentario) {
     return comentario.postId === id;
   });
@@ -159,7 +145,6 @@ function mostrarPost(id) {
   conteudo.appendChild(tituloPost);
   conteudo.appendChild(textoPost);
 
-  // Cria um bloco para cada comentário
   comentariosDoPost.forEach(function (comentario) {
     const caixa = criarElemento("div", "comentario");
     const nome = criarElemento("strong", "", comentario.name);
@@ -170,7 +155,6 @@ function mostrarPost(id) {
     conteudo.appendChild(caixa);
   });
 
-  // Esconde a lista e mostra os detalhes
   document.getElementById("lista").hidden = true
   document.getElementById("detalhe").hidden = false
 }
@@ -180,13 +164,10 @@ function voltarParaLista() {
   document.getElementById("detalhe").hidden = true
 }
 
-// ---------- Busca ----------
-
 function aplicarBusca() {
   const campoBusca = document.getElementById("busca");
   const trecho = campoBusca.value.trim().toLowerCase();
 
-  // Usuários cujo nome ou e-mail contém o trecho
   const usuariosFiltrados = usuarios.filter(function (usuario) {
     const nome = usuario.name.toLowerCase();
     const email = usuario.email.toLowerCase();
@@ -194,7 +175,6 @@ function aplicarBusca() {
     return nome.includes(trecho) || email.includes(trecho);
   });
 
-  // Posts cujo autor tem o nome com o trecho
   const postsFiltrados = posts.filter(function (post) {
     const autor = usuarios.find(function (usuario) {
       return usuario.id === post.userId;
@@ -211,7 +191,6 @@ function aplicarBusca() {
 
   mostrarNaTela(usuariosFiltrados, postsFiltrados);
 }
-
 
 function mostrarUsuario(id) {
     const usuario = usuarios.find(function (usuarioDaLista) {
@@ -270,15 +249,9 @@ function mostrarPerfilUsuario(usuario, postsUsuario){
             caixaPost.appendChild(caixaComentario)
         })
     })
-
     document.getElementById('lista').hidden = true
     document.getElementById('detalhe').hidden = false
-
-
-
 }
-
-// ---------- Começo do programa ----------
 
 async function iniciar() {
   try {
