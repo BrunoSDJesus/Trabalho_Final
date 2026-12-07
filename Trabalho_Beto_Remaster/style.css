@@ -4,7 +4,6 @@
   --superficie-2: #28191f; 
   --borda: #3a2630;
   --texto: #ffffff;
-  --texto-suave: #a9939c;
   --destaque: #9f3d55;  
 
   --raio: 10px;
@@ -63,7 +62,7 @@ body {
 }
 
 #busca::placeholder {
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 #busca:focus {
@@ -73,7 +72,7 @@ body {
 
 #contador {
   margin: 0;
-  color: var(--texto-suave);
+  color: var(--texto);
   font-size: 0.85rem;
 }
 
@@ -99,7 +98,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 #lista > section:first-child {
@@ -162,7 +161,7 @@ main {
 }
 
 .usuario-info span {
-  color: var(--texto-suave);
+  color: var(--texto);
   font-size: 0.85rem;
   white-space: nowrap;
   overflow: hidden;
@@ -218,7 +217,7 @@ main {
 
 .post .autor {
   margin: 0;
-  color: var(--texto-suave);
+  color: var(--texto);
   font-size: 0.82rem;
 }
 
@@ -236,7 +235,7 @@ main {
 
 #detalhe p {
   margin: 0 0 12px 0;
-  color: var(--texto-suave);
+  color: var(--texto);
 }
 
 #conteudo-detalhe:has(> img) {
@@ -335,7 +334,7 @@ main {
 
 #detalhe .comentario p {
   margin: 4px 0 0 0;
-  color: var(--texto-suave);
+  color: var(--texto);
   font-size: 0.88rem;
 }
 
