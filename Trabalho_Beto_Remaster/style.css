@@ -6,13 +6,14 @@
   /* Tema escuro com tons de vinho. Os fundos são marrons-avermelhados
      bem escuros (não pretos puros), e o texto é um rosado bem claro
      em vez de branco, para combinar com o vinho. */
-  --fundo: #000000;        /* fundo da página */
-  --superficie: #1b1217;   /* topo, caixas e cards */
+  --fundo: #120b0e;        /* fundo da página */
+  --superficie: #1b1117;   /* topo, caixas e cards */
   --superficie-2: #28191f; /* campo de busca, hover, comentários */
   --borda: #3a2630;
   --texto: #f3e8ec;
   --texto-suave: #b09aa3;
   --destaque: #c8506e;     /* vinho claro: foco da busca e hover dos cards */
+  --vinho: #7a2c42;        /* vinho mais escuro: detalhes e barras */
 
   --raio: 10px;
   color-scheme: dark; /* barras de rolagem e campos já saem escuros */
@@ -356,20 +357,10 @@ main {
   color: var(--texto);
 }
 
-/* O primeiro comentário ganha um espaço maior em cima e uma linha
-   separando o post das respostas ("first-of-type" = primeira <div>). */
+/* O primeiro comentário ganha um espaço maior em cima, para separar
+   o post das respostas ("first-of-type" = primeira <div>). */
 #conteudo-detalhe > .comentario:first-of-type {
   margin-top: 32px;
-  position: relative;
-}
-
-#conteudo-detalhe > .comentario:first-of-type::before {
-  content: "";
-  position: absolute;
-  top: -16px;
-  left: 0;
-  right: 0;
-  border-top: 1px solid var(--borda);
 }
 
 /* Comentários (valem para o perfil e para o post aberto) */
@@ -377,6 +368,7 @@ main {
   margin-top: 12px;
   padding: 12px 16px;
   background-color: var(--superficie-2);
+  border-left: 3px solid var(--vinho);
   border-radius: 0 8px 8px 0;
 }
 
