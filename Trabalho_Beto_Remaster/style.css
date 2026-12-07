@@ -6,7 +6,7 @@
   /* Tema escuro com tons de vinho. Os fundos são marrons-avermelhados
      bem escuros (não pretos puros), e o texto é um rosado bem claro
      em vez de branco, para combinar com o vinho. */
-  --fundo: #120b0e;        /* fundo da página */
+  --fundo: #000000;        /* fundo da página */
   --superficie: #1b1117;   /* topo, caixas e cards */
   --superficie-2: #28191f; /* campo de busca, hover, comentários */
   --borda: #3a2630;
