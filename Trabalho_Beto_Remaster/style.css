@@ -1,145 +1,411 @@
-/* Regra que faz o padding e a borda ficarem DENTRO da largura da caixa */
+/* =========================================================
+   1. VARIÁVEIS (as cores ficam num lugar só)
+   Para mudar o visual do site inteiro, basta mexer aqui.
+   ========================================================= */
+:root {
+  /* Tema escuro com tons de vinho. Os fundos são marrons-avermelhados
+     bem escuros (não pretos puros), e o texto é um rosado bem claro
+     em vez de branco, para combinar com o vinho. */
+  --fundo: #000000;        /* fundo da página */
+  --superficie: #1b1217;   /* topo, caixas e cards */
+  --superficie-2: #28191f; /* campo de busca, hover, comentários */
+  --borda: #3a2630;
+  --texto: #f3e8ec;
+  --texto-suave: #b09aa3;
+  --destaque: #c8506e;     /* vinho claro: foco da busca e hover dos cards */
+
+  --raio: 10px;
+  color-scheme: dark; /* barras de rolagem e campos já saem escuros */
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
 * {
   box-sizing: border-box;
 }
 
+/* IMPORTANTE: o JS esconde telas usando o atributo "hidden".
+   Como abaixo usamos display:grid no #lista, o navegador
+   ignoraria o hidden. Esta regra garante que continue funcionando. */
+[hidden] {
+  display: none !important;
+}
+
 body {
+  /* a página tem exatamente a altura da janela: topo em cima,
+     conteúdo (main) ocupando o resto. Assim a página em si
+     nunca ganha barra de rolagem. */
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f7f8fa;
-  color: #1d2733;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--fundo);
+  color: var(--texto);
   line-height: 1.5;
 }
 
-/* ---------- Topo da página ---------- */
-
+/* =========================================================
+   3. TOPO
+   ========================================================= */
 .topo {
+  flex-shrink: 0; /* o topo mantém a altura dele */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  padding: 16px 24px;
-  background-color: #ffffff;
-  border-bottom: 1px solid #d5dbe1;
+  gap: 12px 24px;
+  padding: 14px 24px;
+  background-color: var(--superficie);
+  border-bottom: 1px solid var(--borda);
 }
 
 .topo h1 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 #busca {
-  width: 350px;
-  padding: 8px 12px;
-  border: 1px solid #d5dbe1;
-  border-radius: 4px;
-  font-size: 1rem;
+  flex: 1;                /* ocupa o espaço que sobrar */
+  min-width: 220px;
+  max-width: 520px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: var(--superficie-2);
+  color: var(--texto);
+  font-size: 0.95rem;
+  font-family: inherit;
 }
 
-/* Quando clicar no campo, mostra um contorno azul */
+#busca::placeholder {
+  color: var(--texto-suave);
+}
+
 #busca:focus {
-  outline: 2px solid #2a6f97;
+  outline: none;
+  border-color: var(--destaque);
 }
 
 #contador {
   margin: 0;
-  color: #5b6672;
-  font-size: 0.9rem;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
 }
 
-/* ---------- Conteúdo principal ---------- */
-
+/* =========================================================
+   4. CONTEÚDO PRINCIPAL
+   ========================================================= */
 main {
-  max-width: 1100px;
-  margin: 0 auto;
+  /* sem max-width: o conteúdo usa a tela toda e a lista de
+     usuários encosta na esquerda, sem sobrar espaço vazio */
+  flex: 1;          /* ocupa todo o espaço abaixo do topo */
+  min-height: 0;    /* permite rolar por dentro se o conteúdo for maior */
+  overflow-y: auto; /* só as telas longas (perfil, post) rolam, o topo fica parado */
   padding: 24px;
 }
 
-h2 {
-  font-size: 1.1rem;
-  margin-top: 24px;
-  margin-bottom: 12px;
+/* Tela da lista: usuários numa coluna e posts ao lado */
+#lista {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  /* a linha da grade tem a altura da tela (e não a altura do conteúdo),
+     assim usuários e posts rolam cada um na sua coluna */
+  grid-template-rows: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  height: 100%; /* mesma altura do main */
 }
 
-/* ---------- Lista de usuários ---------- */
+/* Títulos "Usuários" e "Posts": pequenos, como rótulos */
+#lista h2 {
+  margin: 0 0 12px 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+/* =========================================================
+   5. LISTA DE USUÁRIOS
+   ========================================================= */
+#lista > section:first-child {
+  /* a caixa tem a mesma altura da área de conteúdo (sem número "chutado") */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
 
 .lista-usuarios {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  gap: 4px;
+  /* a lista ocupa o espaço que sobrar dentro da caixa e rola se precisar */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .usuario {
   display: flex;
   align-items: center;
-  gap: 12px;
-  width: 240px;
-  padding: 8px;
-  border-bottom: 1px solid #d5dbe1;
+  gap: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  /* cada usuário divide igualmente a altura da caixa (flex: 1).
+     min-height: em janela baixa a lista rola em vez de espremer.
+     max-height: numa busca com 1 ou 2 resultados não ficam gigantes. */
+  flex: 1 1 0;
+  min-height: 56px;
+  max-height: 96px;
+}
+
+.usuario:hover {
+  background-color: var(--superficie-2);
 }
 
 .usuario img {
-  width: 48px;
-  height: 48px;
+  flex-shrink: 0; /* a foto não amassa quando o e-mail é grande */
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--superficie-2);
 }
 
 .usuario-info {
   display: flex;
   flex-direction: column;
+  min-width: 0; /* permite o texto cortar com "..." */
+}
+
+.usuario-info strong {
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .usuario-info span {
-  color: #5b6672;
+  color: var(--texto-suave);
   font-size: 0.85rem;
-  word-break: break-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* ---------- Grade de posts ---------- */
+/* =========================================================
+   6. GRADE DE POSTS
+   ========================================================= */
+/* Coluna dos posts: ocupa a altura da tela e rola por dentro,
+   do mesmo jeito que a caixa de usuários. A página não rola. */
+#lista > section:last-child {
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 8px; /* espaço para a barra de rolagem não colar nos cards */
+}
 
 .grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  /* quantas colunas couberem, cada uma com no mínimo 230px */
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 16px;
-  justify-content: center;
 }
 
-.post {
-  width: 200px;
-  height: 200px;
-  padding: 12px;
-  overflow: hidden;
-  background-color: #ffffff;
-  border: 1px solid #d5dbe1;
-  border-radius: 4px;
+#grid-posts .post {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 130px;
+  padding: 16px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
   cursor: pointer;
 }
 
-/* Quando passar o mouse, a borda fica azul */
-.post:hover {
-  border-color: #2a6f97;
+#grid-posts .post:hover {
+  border-color: var(--destaque);
 }
 
 .post h3 {
-  margin: 0 0 8px 0;
+  margin: 0;
   font-size: 0.95rem;
-  line-height: 1.3;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* No card da grade, o título corta em 3 linhas com "..." */
+#grid-posts .post h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .post .autor {
   margin: 0;
-  color: #5b6672;
-  font-size: 0.85rem;
+  color: var(--texto-suave);
+  font-size: 0.82rem;
 }
 
-/* ---------- Botão ---------- */
+/* =========================================================
+   7. TELAS DE DETALHE (perfil do usuário e post aberto)
+   ========================================================= */
+#detalhe {
+  max-width: 900px;
+  margin: 0 auto;
+}
 
+#detalhe h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#detalhe p {
+  margin: 0 0 12px 0;
+  color: var(--texto-suave);
+}
+
+/* ---------- PERFIL: foto ao lado do nome e do e-mail ----------
+   O JS só cria a <img> no perfil, então ":has(> img)" identifica
+   essa tela e não mexe no layout do post aberto. */
+#conteudo-detalhe:has(> img) {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  column-gap: 20px;
+}
+
+#conteudo-detalhe > img {
+  grid-row: 1 / 3;       /* a foto ocupa a altura do nome + e-mail */
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--superficie-2);
+}
+
+#conteudo-detalhe:has(> img) > h2 {
+  align-self: end;
+  margin: 0 0 2px 0;
+}
+
+#conteudo-detalhe:has(> img) > p {
+  align-self: start;
+  margin: 0;
+}
+
+/* Os posts do perfil ocupam a largura toda, abaixo do cabeçalho */
+#conteudo-detalhe:has(> img) > .post {
+  grid-column: 1 / -1;
+}
+
+#conteudo-detalhe > .post:first-of-type {
+  margin-top: 32px; /* respiro entre o cabeçalho e o primeiro post */
+}
+
+/* Post dentro do perfil: aqui é um bloco largo, não um quadradinho */
+#detalhe .post {
+  margin: 16px 0;
+  padding: 20px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+#detalhe .post h3 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+#detalhe .post > p {
+  color: var(--texto);
+}
+
+/* Comentários dentro do perfil: mais compactos, para caberem mais posts por tela */
+#detalhe .post .comentario {
+  margin-top: 8px;
+  padding: 8px 12px;
+}
+
+#detalhe .post .comentario p {
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* ---------- POST ABERTO: título, texto e comentários bem separados ---------- */
+#conteudo-detalhe:not(:has(> img)) > h2 {
+  margin-bottom: 14px;
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+#conteudo-detalhe:not(:has(> img)) > p {
+  max-width: 68ch;      /* linha de leitura confortável */
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--texto);
+}
+
+/* O primeiro comentário ganha um espaço maior em cima e uma linha
+   separando o post das respostas ("first-of-type" = primeira <div>). */
+#conteudo-detalhe > .comentario:first-of-type {
+  margin-top: 32px;
+  position: relative;
+}
+
+#conteudo-detalhe > .comentario:first-of-type::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--borda);
+}
+
+/* Comentários (valem para o perfil e para o post aberto) */
+.comentario {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background-color: var(--superficie-2);
+  border-radius: 0 8px 8px 0;
+}
+
+.comentario strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#detalhe .comentario p {
+  margin: 4px 0 0 0;
+  color: var(--texto-suave);
+  font-size: 0.88rem;
+}
+
+/* =========================================================
+   8. BOTÃO
+   ========================================================= */
 button {
-  padding: 8px 14px;
-  border: 1px solid #2a6f97;
-  border-radius: 4px;
-  background-color: #2a6f97;
-  color: white;
-  font-size: 1rem;
+  margin-bottom: 20px;
+  padding: 8px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background-color: var(--superficie-2);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.9rem;
   cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--destaque);
 }
