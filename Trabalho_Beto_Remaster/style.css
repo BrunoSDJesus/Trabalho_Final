@@ -1,7 +1,3 @@
-/* =========================================================
-   1. VARIÁVEIS (as cores ficam num lugar só)
-   Para mudar o visual do site inteiro, basta mexer aqui.
-   ========================================================= */
 :root {
   /* Tema escuro com tons de vinho. Os fundos são marrons-avermelhados
      bem escuros (não pretos puros), e o texto é um rosado bem claro
@@ -18,14 +14,11 @@
   color-scheme: dark; /* barras de rolagem e campos já saem escuros */
 }
 
-/* =========================================================
-   2. BASE
-   ========================================================= */
 * {
   box-sizing: border-box;
 }
 
-/* IMPORTANTE: o JS esconde telas usando o atributo "hidden".
+/* O JS esconde telas usando o atributo "hidden".
    Como abaixo usamos display:grid no #lista, o navegador
    ignoraria o hidden. Esta regra garante que continue funcionando. */
 [hidden] {
@@ -46,9 +39,6 @@ body {
   line-height: 1.5;
 }
 
-/* =========================================================
-   3. TOPO
-   ========================================================= */
 .topo {
   flex-shrink: 0; /* o topo mantém a altura dele */
   display: flex;
@@ -94,9 +84,6 @@ body {
   font-size: 0.85rem;
 }
 
-/* =========================================================
-   4. CONTEÚDO PRINCIPAL
-   ========================================================= */
 main {
   /* sem max-width: o conteúdo usa a tela toda e a lista de
      usuários encosta na esquerda, sem sobrar espaço vazio */
@@ -128,9 +115,6 @@ main {
   color: var(--texto-suave);
 }
 
-/* =========================================================
-   5. LISTA DE USUÁRIOS
-   ========================================================= */
 #lista > section:first-child {
   /* a caixa tem a mesma altura da área de conteúdo (sem número "chutado") */
   height: 100%;
@@ -169,6 +153,7 @@ main {
 
 .usuario:hover {
   background-color: var(--superficie-2);
+  
 }
 
 .usuario img {
@@ -178,17 +163,20 @@ main {
   border-radius: 50%;
   object-fit: cover;
   background-color: var(--superficie-2);
+  
 }
 
 .usuario-info {
   display: flex;
   flex-direction: column;
   min-width: 0; /* permite o texto cortar com "..." */
+  
 }
 
 .usuario-info strong {
   font-size: 1rem;
   font-weight: 600;
+  
 }
 
 .usuario-info span {
@@ -197,11 +185,9 @@ main {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  
 }
 
-/* =========================================================
-   6. GRADE DE POSTS
-   ========================================================= */
 /* Coluna dos posts: ocupa a altura da tela e rola por dentro,
    do mesmo jeito que a caixa de usuários. A página não rola. */
 #lista > section:last-child {
@@ -228,10 +214,12 @@ main {
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   cursor: pointer;
+  
 }
 
 #grid-posts .post:hover {
   border-color: var(--destaque);
+  
 }
 
 .post h3 {
@@ -247,6 +235,7 @@ main {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  
 }
 
 .post .autor {
@@ -255,9 +244,6 @@ main {
   font-size: 0.82rem;
 }
 
-/* =========================================================
-   7. TELAS DE DETALHE (perfil do usuário e post aberto)
-   ========================================================= */
 #detalhe {
   max-width: 900px;
   margin: 0 auto;
@@ -347,6 +333,7 @@ main {
   margin-bottom: 14px;
   font-size: 1.8rem;
   line-height: 1.25;
+  
 }
 
 #conteudo-detalhe:not(:has(> img)) > p {
@@ -360,6 +347,7 @@ main {
    o post das respostas ("first-of-type" = primeira <div>). */
 #conteudo-detalhe > .comentario:first-of-type {
   margin-top: 32px;
+  
 }
 
 /* Comentários (valem para o perfil e para o post aberto) */
@@ -379,11 +367,10 @@ main {
   margin: 4px 0 0 0;
   color: var(--texto-suave);
   font-size: 0.88rem;
+  
 }
 
-/* =========================================================
-   8. BOTÃO
-   ========================================================= */
+
 button {
   margin-bottom: 20px;
   padding: 8px 16px;
@@ -398,4 +385,5 @@ button {
 
 button:hover {
   border-color: var(--destaque);
+  
 }
