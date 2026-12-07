@@ -10,9 +10,9 @@
   --superficie: #1b1117;   /* topo, caixas e cards */
   --superficie-2: #28191f; /* campo de busca, hover, comentários */
   --borda: #3a2630;
-  --texto: #f3e8ec;
-  --texto-suave: #b09aa3;
-  --destaque: #c8506e;     /* vinho claro: foco da busca e hover dos cards */
+  --texto: #ffffff;
+  --texto-suave: #a9939c;
+  --destaque: #9f3d55;     /* vinho claro: foco da busca e hover dos cards */
 
   --raio: 10px;
   color-scheme: dark; /* barras de rolagem e campos já saem escuros */
